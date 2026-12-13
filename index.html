@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduardo Aguado Moreno — Arquitecto de Software</title>
+<meta name="description" content="Portfolio de Eduardo Aguado Moreno, Arquitecto de Software: apps móviles Android e iOS, Kotlin Multiplatform, desarrollo full-stack, IoT y docencia en FP de Informática.">
+<meta property="og:title" content="Eduardo Aguado Moreno — Arquitecto de Software">
+<meta property="og:description" content="Más de 20 años diseñando y construyendo apps móviles, plataformas web y soluciones IoT.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlebal.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213D'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='%235EEAD4' text-anchor='middle'%3EEA%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #14213D;
+    --navy-2: #1d2f57;
+    --teal: #0F766E;
+    --teal-2: #14B8A6;
+    --mint: #5EEAD4;
+    --chip: #E0F2F1;
+    --chip-text: #134E4A;
+    --ink: #1f2937;
+    --muted: #5b6474;
+    --line: #e5e9f0;
+    --bg: #f7f9fb;
+    --radius: 14px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: var(--teal); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Navegación ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(20, 33, 61, .96);
+    backdrop-filter: blur(6px);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { color: #fff; font-weight: 700; text-decoration: none; letter-spacing: .3px; }
+  .brand span { color: var(--mint); }
+  .links { display: flex; gap: 22px; }
+  .links a { color: #dbe4f0; text-decoration: none; font-size: 15px; }
+  .links a:hover { color: var(--mint); }
+
+  /* ---------- Cabecera ---------- */
+  header.hero {
+    position: relative; overflow: hidden; color: #fff;
+    background: linear-gradient(110deg, var(--navy) 0%, var(--navy-2) 62%, var(--teal) 62.2%, var(--teal) 70%, var(--teal-2) 70.2%);
+    border-bottom: 6px solid var(--teal-2);
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 220px; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.1; margin: 0 0 10px; }
+  .hero .role { color: var(--mint); font-weight: 600; font-size: 18px; margin: 0 0 18px; }
+  .hero p.lead { max-width: 640px; color: #e2e8f0; font-size: 17px; margin: 0 0 26px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 2px solid var(--mint); color: var(--navy); background: var(--mint);
+  }
+  .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+  .btn:hover { filter: brightness(1.06); }
+  .avatar {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: #fff; border: 6px solid #fff; box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    display: grid; place-items: center; overflow: hidden;
+  }
+  .avatar span { font-size: 64px; font-weight: 800; color: var(--navy); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- Cifras ---------- */
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -34px; position: relative; }
+  .fact { background: #fff; border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 6px 18px rgba(20,33,61,.08); }
+  .fact b { display: block; font-size: 21px; color: var(--navy); line-height: 1.3; }
+  .fact small { color: var(--muted); font-size: 14px; }
+
+  /* ---------- Secciones ---------- */
+  section { padding: 72px 0 8px; }
+  h2 { font-size: 28px; margin: 0 0 8px; color: var(--navy); display: flex; align-items: center; gap: 12px; }
+  h2::before { content: ""; width: 8px; height: 28px; border-radius: 4px; background: var(--teal-2); }
+  .intro { color: var(--muted); margin: 0 0 28px; max-width: 720px; }
+
+  /* ---------- Filtros y proyectos ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .filters button {
+    font: inherit; font-size: 14px; cursor: pointer; padding: 8px 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+  }
+  .filters button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .card {
+    background: #fff; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--line); display: flex; flex-direction: column;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(20,33,61,.10); }
+  .card .top { height: 8px; background: linear-gradient(90deg, var(--navy), var(--teal-2)); }
+  .card .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .meta { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .meta .sector { color: var(--teal); font-weight: 600; }
+  .card h3 { margin: 0 0 4px; font-size: 19px; color: var(--navy); line-height: 1.3; }
+  .card .client { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .card p { margin: 0 0 14px; font-size: 15px; }
+  .card ul { margin: 0 0 14px; padding-left: 18px; font-size: 14.5px; }
+  .card li { margin-bottom: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .chip { background: var(--chip); color: var(--chip-text); font-size: 12.5px; padding: 3px 9px; border-radius: 6px; }
+  .card .links-row { margin-top: 14px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .card .links-row a { font-weight: 600; text-decoration: none; }
+  .card .links-row a:hover { text-decoration: underline; }
+  .card[hidden] { display: none; }
+
+  /* ---------- Trayectoria ---------- */
+  .timeline { position: relative; margin-left: 10px; padding-left: 26px; border-left: 3px solid var(--chip); }
+  .tl { position: relative; margin-bottom: 26px; }
+  .tl::before { content: ""; position: absolute; left: -35px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--teal-2); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--teal-2); }
+  .tl .when { font-size: 13.5px; font-weight: 700; color: var(--teal); }
+  .tl h3 { margin: 2px 0; font-size: 18px; color: var(--navy); }
+  .tl .where { font-size: 14px; color: var(--muted); }
+  .tl p { margin: 6px 0 0; font-size: 15px; max-width: 760px; }
+
+  /* ---------- Stack ---------- */
+  .stack { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .stack .box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .stack h3 { margin: 0 0 10px; font-size: 16px; color: var(--navy); }
+
+  /* ---------- Contacto ---------- */
+  .contact {
+    margin: 72px 0 0; padding: 48px 0; color: #fff;
+    background: linear-gradient(110deg, var(--navy) 0%, var(--navy-2) 70%, var(--teal) 100%);
+  }
+  .contact h2 { color: #fff; }
+  .contact p { color: #e2e8f0; max-width: 640px; }
+  footer { text-align: center; font-size: 13px; color: var(--muted); padding: 22px 0 30px; }
+
+  @media (max-width: 820px) {
+    .links { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 60px; }
+    .avatar { width: 140px; height: 140px; order: -1; }
+    .avatar span { font-size: 44px; }
+    header.hero { background: linear-gradient(160deg, var(--navy), var(--navy-2) 75%, var(--teal)); }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#inicio">Eduardo <span>Aguado</span></a>
+    <div class="links">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#stack">Stack</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Eduardo Aguado Moreno</h1>
+      <p class="role">Arquitecto de Software · Mobile (Android · iOS) · Full-Stack · Docente FP</p>
+      <p class="lead">Diseño y construyo aplicaciones móviles, plataformas web y soluciones IoT de principio a fin, desde la arquitectura hasta la puesta en producción. Más de 20 años de proyectos en salud, movilidad urbana, procesos electorales, deporte profesional y accesibilidad.</p>
+      <div class="cta">
+        <a class="btn" href="#proyectos">Ver proyectos</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/edagmo/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="mailto:eaguado.dlebal@gmail.com">Contactar</a>
+      </div>
+    </div>
+    <!-- Para poner tu foto: sube foto.jpg al repositorio y cambia el <span> por <img src="foto.jpg" alt="Eduardo Aguado Moreno"> -->
+    <div class="avatar"><span>EA</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="facts">
+    <div class="fact"><b>+20 años</b><small>desarrollando software</small></div>
+    <div class="fact"><b>Android · iOS · KMP</b><small>apps nativas y multiplataforma</small></div>
+    <div class="fact"><b>Equipos de 12</b><small>mobile, backend, frontend y QA</small></div>
+    <div class="fact"><b>Docente FP</b><small>Informática (ASIR y SMR)</small></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+    <p class="intro">Una selección de proyectos en los que he trabajado como arquitecto, desarrollador o responsable técnico. Al ser proyectos de clientes, el código no es público.</p>
+
+    <div class="filters" role="group" aria-label="Filtrar proyectos">
+      <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+      <button type="button" data-filter="web" aria-pressed="false">Web y backend</button>
+      <button type="button" data-filter="iot" aria-pressed="false">IoT y hardware</button>
+      <button type="button" data-filter="accesibilidad" aria-pressed="false">Accesibilidad</button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="card" data-tags="mobile web">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Consultoría de software</span><span>2025 – actualidad</span></div>
+          <h3>Arquitectura mobile y web multiproyecto</h3>
+          <div class="client">Solusoft · Arquitecto de Software</div>
+          <ul>
+            <li>Dirección técnica de varios proyectos en paralelo y de un equipo de 12 personas con Scrum.</li>
+            <li>Arquitecturas Kotlin Multiplatform con interfaz nativa en Jetpack Compose y SwiftUI.</li>
+            <li>Despliegue en Microsoft Azure e integración de IA generativa en el desarrollo.</li>
+          </ul>
+          <div class="chips"><span class="chip">Kotlin Multiplatform</span><span class="chip">Jetpack Compose</span><span class="chip">SwiftUI</span><span class="chip">.NET</span><span class="chip">Azure</span><span class="chip">GitLab CI</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="mobile iot">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Teleasistencia y salud</span><span>2015 – 2024</span></div>
+          <h3>Apps de teleasistencia y healthcare</h3>
+          <div class="client">Legrand Care · Full-Stack Developer</div>
+          <p>Diseño y desarrollo en solitario de las apps móviles de la compañía, con integración BLE con dispositivos de salud, geolocalización, beacons y NFC. También webs de monitorización de alarmas en tiempo real.</p>
+          <div class="chips"><span class="chip">Kotlin</span><span class="chip">Swift</span><span class="chip">MVVM</span><span class="chip">BLE</span><span class="chip">Firebase</span><span class="chip">C#</span></div>
+          <div class="links-row">
+            <a href="https://play.google.com/store/apps/details?id=com.legrandcare.alma" target="_blank" rel="noopener">ALMA ↗</a>
+            <a href="https://apps.apple.com/us/app/mcare-pro/id1564766455" target="_blank" rel="noopener">mCare Pro ↗</a>
+            <a href="https://play.google.com/store/apps/details?id=com.neatgroup.smartgps" target="_blank" rel="noopener">NovoApp ↗</a>
+            <a href="https://play.google.com/store/apps/details?id=com.neatgroup.smartcall" target="_blank" rel="noopener">SmartCall ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="iot mobile">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Control de accesos IoT</span><span>2025 – 2026</span></div>
+          <h3>RAG – Rentsody Android Gateway</h3>
+          <div class="client">Nubexx</div>
+          <p>App Android en segundo plano que actúa como servidor local en Android TV Box y tablets PoE. Recibe comandos por API REST y MQTT y controla cerraduras, cilindros y keypads TTLock por Bluetooth: aperturas, huellas, códigos y tarjetas RFID.</p>
+          <div class="chips"><span class="chip">Kotlin</span><span class="chip">Clean Architecture</span><span class="chip">MVI</span><span class="chip">TTLock SDK</span><span class="chip">MQTT</span><span class="chip">WebSocket</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="mobile">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Movilidad urbana</span><span>2021 – 2025</span></div>
+          <h3>BiciMAD y EMT de Madrid</h3>
+          <div class="client">Para Solusoft</div>
+          <p>Evolución de las apps iOS del sistema público de bicicleta eléctrica BiciMAD y de información de autobuses de la EMT de Madrid.</p>
+          <div class="chips"><span class="chip">Swift</span><span class="chip">iOS</span><span class="chip">Servicios web</span><span class="chip">Notificaciones push</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="mobile">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Logística y servicios</span><span>2021 – 2025</span></div>
+          <h3>Coviran Conductores y DigiTrans</h3>
+          <div class="client">Para Solusoft</div>
+          <p>App iOS de transporte y reparto para Coviran, evolución de la app Android DigiTrans de Conway y apps para Limpiezas Salamanca y la Real Sociedad Canina de España.</p>
+          <div class="chips"><span class="chip">Swift</span><span class="chip">Java</span><span class="chip">Android</span><span class="chip">iOS</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="mobile web">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Procesos electorales</span><span>2014 – 2015</span></div>
+          <h3>Apps electorales internacionales</h3>
+          <div class="client">Indra</div>
+          <p>Apps Android e iOS para el Parlamento Europeo, elecciones generales y autonómicas en España, y elecciones en Colombia y Argentina: constitución de mesas, participación, escrutinios y difusión de resultados.</p>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Objective-C</span><span class="chip">Swift</span><span class="chip">C#</span><span class="chip">SQL Server</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="mobile accesibilidad">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Accesibilidad</span><span>2020 – 2025</span></div>
+          <h3>Blind Explorer</h3>
+          <div class="client">Geko Navsat</div>
+          <p>App de navegación para personas con discapacidad visual. Evolución de las versiones Android e iOS y migración completa a Flutter, además de su web y su backend.</p>
+          <div class="chips"><span class="chip">Flutter</span><span class="chip">Bloc</span><span class="chip">Kotlin</span><span class="chip">Swift</span><span class="chip">Laravel</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="mobile accesibilidad iot">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Comunicación aumentativa</span><span>2017</span></div>
+          <h3>ChatAACS</h3>
+          <div class="client">Proyecto Fin de Carrera · UPM</div>
+          <p>Chat con pictogramas ARASAAC para que niños con TEA se comuniquen entre ellos, con sistema de barrido y pulsadores por cable y BLE. Lo utilizaron 20 niños y sus familias en ATENPACE Madrid.</p>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Android</span><span class="chip">ARASAAC</span><span class="chip">BLE</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="web mobile">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Deporte profesional</span><span>2011 – actualidad</span></div>
+          <h3>LaLiga y Getafe CF</h3>
+          <div class="client">Runas Digital</div>
+          <p>Web de la Liga de Fútbol Profesional y colaboración en sus apps oficiales, web y app del Getafe CF, y control de calidad y antipiratería de sus APIs.</p>
+          <div class="chips"><span class="chip">C#</span><span class="chip">PHP</span><span class="chip">JavaScript</span><span class="chip">ReadyAPI</span><span class="chip">SQL Server</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="iot mobile">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Identificación y trazabilidad</span><span>2019 – 2020</span></div>
+          <h3>Lector de códigos de barras y RFID</h3>
+          <div class="client">SIMAS</div>
+          <p>App Android para pistola lectora industrial: lectura de códigos, grabación de EAN en etiquetas RFID, modo inventario con exportación a CSV y Excel, y configuración de la antena.</p>
+          <div class="chips"><span class="chip">Kotlin</span><span class="chip">RFID</span><span class="chip">EAN</span><span class="chip">SDK de fabricante</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="iot mobile">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Dispositivos embebidos</span><span>2021</span></div>
+          <h3>Control de motor con Arduino</h3>
+          <div class="client">Top Intelligents</div>
+          <p>App Android que controla un motor paso a paso con Arduino por USB OTG y BLE, e interfaz tipo kiosco sobre un dispositivo Android 9 personalizado. Incluyó formación online al cliente.</p>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Arduino</span><span class="chip">USB OTG</span><span class="chip">BLE</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="mobile">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Turismo y cultura</span><span>2022 – 2026</span></div>
+          <h3>AudioExplora</h3>
+          <div class="client">AudioExplora</div>
+          <p>App Android e iOS de audioguías geolocalizadas, con mapas y contenidos sincronizados.</p>
+          <div class="chips"><span class="chip">Kotlin</span><span class="chip">Swift</span><span class="chip">Firebase</span><span class="chip">Google Maps</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="web">
+        <div class="top"></div>
+        <div class="body">
+          <div class="meta"><span class="sector">Turismo y viajes</span><span>2022 – 2023</span></div>
+          <h3>Reservas de trenes de lujo</h3>
+          <div class="client">Nattivus</div>
+          <p>Webs de reserva de Al Andalus, Costa Verde, Expreso de La Robla y Transcantábrico, y de la plataforma de actividades y viajes Nattivus.</p>
+          <div class="chips"><span class="chip">PHP</span><span class="chip">WordPress</span><span class="chip">MySQL</span><span class="chip">JavaScript</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="trayectoria">
+    <h2>Trayectoria</h2>
+    <p class="intro">Experiencia principal. El detalle completo está en mi <a href="https://www.linkedin.com/in/edagmo/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    <div class="timeline">
+      <div class="tl"><div class="when">2025 – actualidad</div><h3>Arquitecto de Software</h3><div class="where">Solusoft · Leganés, Madrid</div><p>Arquitectura y liderazgo técnico de proyectos mobile y web para múltiples clientes.</p></div>
+      <div class="tl"><div class="when">2025 – actualidad</div><h3>Profesor de FP de Informática</h3><div class="where">Colegio Valle del Miro y Colegio Helicón · Valdemoro, Madrid</div><p>Docencia en 2.º de ASIR y 2.º de SMR: sistemas, redes, bases de datos, aplicaciones web y seguridad.</p></div>
+      <div class="tl"><div class="when">2015 – 2024</div><h3>Full-Stack Developer</h3><div class="where">Legrand Care · Majadahonda, Madrid</div><p>Apps móviles y plataformas web de teleasistencia y salud.</p></div>
+      <div class="tl"><div class="when">2014 – 2015</div><h3>Analista Programador</h3><div class="where">Indra · Alcobendas, Madrid</div><p>Apps móviles para procesos electorales nacionales e internacionales.</p></div>
+      <div class="tl"><div class="when">2011 – 2013</div><h3>Analista Programador</h3><div class="where">Runas Digital · Valdemoro, Madrid</div><p>Webs y apps para deporte profesional, al frente de un equipo de 5 personas.</p></div>
+      <div class="tl"><div class="when">2003 – 2011</div><h3>Analista Programador y Programador</h3><div class="where">Mailgráfica, Grupo Prim, Jet Multimedia, Schober, Telefónica Data</div><p>Aplicaciones corporativas, webs, bases de datos y operación de redes.</p></div>
+      <div class="tl"><div class="when">2004 – actualidad</div><h3>Desarrollador freelance</h3><div class="where">Proyectos para empresas de distintos sectores</div><p>Desarrollo mobile, web e IoT en paralelo a la actividad principal.</p></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Stack</h2>
+    <p class="intro">Tecnologías con las que trabajo, ordenadas por uso actual.</p>
+    <div class="stack">
+      <div class="box"><h3>Mobile</h3><div class="chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Coroutines / Flow</span><span class="chip">Hilt</span><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">Kotlin Multiplatform</span><span class="chip">Flutter</span><span class="chip">Java</span><span class="chip">Objective-C</span></div></div>
+      <div class="box"><h3>Arquitectura y backend</h3><div class="chips"><span class="chip">Clean Architecture</span><span class="chip">MVVM</span><span class="chip">MVI</span><span class="chip">APIs REST</span><span class="chip">.NET</span><span class="chip">Node.js</span><span class="chip">PHP</span><span class="chip">Python</span></div></div>
+      <div class="box"><h3>Web</h3><div class="chips"><span class="chip">JavaScript</span><span class="chip">React / Next.js</span><span class="chip">Angular</span><span class="chip">Vue</span><span class="chip">HTML5</span><span class="chip">CSS3</span></div></div>
+      <div class="box"><h3>Datos, cloud y DevOps</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">SQL Server</span><span class="chip">MySQL</span><span class="chip">Azure</span><span class="chip">Firebase</span><span class="chip">GitLab CI</span><span class="chip">Fastlane</span><span class="chip">Docker</span></div></div>
+      <div class="box"><h3>IoT e integraciones</h3><div class="chips"><span class="chip">Bluetooth / BLE</span><span class="chip">MQTT</span><span class="chip">WebSocket</span><span class="chip">NFC</span><span class="chip">RFID</span><span class="chip">Arduino</span><span class="chip">Geolocalización</span></div></div>
+      <div class="box"><h3>IA y metodología</h3><div class="chips"><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Copilot</span><span class="chip">RAG</span><span class="chip">MCP</span><span class="chip">Scrum</span><span class="chip">Revisión de código</span></div></div>
+    </div>
+  </section>
+
+</main>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2>Contacto</h2>
+    <p>¿Tienes un proyecto, un puesto o una idea de la que hablar? Escríbeme y te respondo lo antes posible.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:eaguado.dlebal@gmail.com">eaguado.dlebal@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/edagmo/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/dlebal" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="year">2026</span> Eduardo Aguado Moreno · Hecho con HTML, CSS y JavaScript · Publicado con GitHub Pages</footer>
+
+<script>
+  // Filtro de proyectos por categoría
+  const buttons = document.querySelectorAll('.filters button');
+  const cards = document.querySelectorAll('#grid .card');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => { c.hidden = f !== 'todos' && !c.dataset.tags.split(' ').includes(f); });
+    });
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
